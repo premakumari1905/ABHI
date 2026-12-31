@@ -1,0 +1,269 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CHINNI 🤍</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    font-family: Georgia, serif;
+    background: linear-gradient(135deg,#ffffff,#f8f5f0,#eee9e2);
+    color: #62544c;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    overflow-x: hidden;
+    padding: 20px;
+}
+
+.card {
+    width: 100%;
+    max-width: 490px;
+    background: rgba(255,255,255,.88);
+    border: 1px solid #e9ded2;
+    border-radius: 22px;
+    padding: 42px 25px;
+    box-shadow: 0 15px 50px #9d89751c;
+    animation: fade 1s ease;
+    position: relative;
+    z-index: 2;
+}
+
+.hidden { display: none; }
+
+.heart {
+    font-size: 65px;
+    margin-bottom: 20px;
+    animation: beat 1.5s infinite;
+}
+
+h1 {
+    font-size: 34px;
+    font-weight: normal;
+    color: #887466;
+    margin-bottom: 20px;
+}
+
+p {
+    font-size: 17px;
+    line-height: 1.9;
+    margin-bottom: 24px;
+}
+
+button {
+    padding: 14px 28px;
+    margin: 8px;
+    border: 1px solid #c7b5a5;
+    border-radius: 30px;
+    background: #e9dfd5;
+    color: #665448;
+    font-size: 16px;
+    cursor: pointer;
+    transition: .3s;
+}
+
+button:hover {
+    background: #d7c6b6;
+    transform: translateY(-3px);
+}
+
+.no {
+    background: #fff;
+}
+
+.subtitle {
+    font-size: 12px;
+    letter-spacing: 4px;
+    margin-bottom: 18px;
+    color: #ad9988;
+}
+
+.floating {
+    position: fixed;
+    bottom: -30px;
+    pointer-events: none;
+    animation: float 7s linear forwards;
+    z-index: 1;
+}
+
+@keyframes beat {
+    50% { transform: scale(1.13); }
+}
+
+@keyframes fade {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes float {
+    to {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+.line {
+    width: 65px;
+    height: 1px;
+    background: #c9b7a6;
+    margin: 20px auto;
+}
+</style>
+</head>
+
+<body>
+
+<!-- WELCOME -->
+
+<div class="card" id="welcome">
+    <div class="subtitle">A LITTLE SURPRISE FOR YOU</div>
+    <div class="heart">🤍</div>
+    <h1>CHINNI</h1>
+    <div class="line"></div>
+    <p>
+        Somewhere between ordinary moments,
+        you became my favourite person.
+        <br><br>
+        I have something special to tell you...
+    </p>
+    <button onclick="next('message')">
+        Open My Heart ♡
+    </button>
+</div>
+
+<!-- LOVE MESSAGE -->
+
+<div class="card hidden" id="message">
+    <div class="heart">🌷</div>
+    <div class="subtitle">A LETTER FROM MY HEART</div>
+    <h1>CHINNI</h1>
+    <div class="line"></div>
+    <p>
+        If I could choose one person to see
+        every sunrise and sunset with,
+        it would always be you.
+        <br><br>
+        Your smile is my favourite view.
+        Your happiness is my favourite wish.
+        And your presence makes everything beautiful.
+        <br><br>
+        I don't need a perfect fairytale.
+        I just want a beautiful story with you.
+        🤍
+    </p>
+    <button onclick="next('proposal')">
+        One Last Question 💍
+    </button>
+</div>
+
+<!-- PROPOSAL -->
+
+<div class="card hidden" id="proposal">
+    <div class="subtitle">A QUESTION THAT MEANS EVERYTHING</div>
+    <div class="heart">💍</div>
+    <h1>Will You Be Mine?</h1>
+    <div class="line"></div>
+    <p>
+        I may not have all the answers to life,
+        but I know one thing...
+        <br><br>
+        I want to make memories with you,
+        laugh with you, support you,
+        and love you through every chapter.
+        <br><br>
+        <b>Will you start this beautiful journey with me?</b>
+    </p>
+    <button onclick="yes()">YES, ABHI! 🤍</button>
+    <button class="no" onclick="no()">NO 🙈</button>
+</div>
+
+<!-- YES CELEBRATION -->
+
+<div class="card hidden" id="success">
+    <div class="subtitle">THE BEGINNING OF FOREVER</div>
+    <div class="heart">🤍💍</div>
+    <h1>You Said YES!</h1>
+    <div class="line"></div>
+    <p>
+        My heart is smiling right now! 🥹
+        <br><br>
+        Thank you for choosing me.
+        I promise to cherish the little moments,
+        celebrate your happiness,
+        and stand beside you.
+        <br><br>
+        This is not just a YES.
+        This is the beginning of our beautiful story.
+    </p>
+    <h2>Our Love Story Begins 🤍</h2>
+    <br>
+    <p>Forever starts with us. ♡</p>
+</div>
+
+<!-- TRY AGAIN -->
+
+<div class="card hidden" id="retry">
+    <div class="heart">🥺🤍</div>
+    <h1>One More Thought?</h1>
+    <p>
+        My heart still has a little hope.
+        Whatever your answer, I respect your feelings. 🤍
+    </p>
+    <button onclick="next('proposal')">Back to my question ♡</button>
+</div>
+
+<script>
+
+function next(id) {
+    document.querySelectorAll('.card').forEach(card => {
+        card.classList.add('hidden');
+    });
+    document.getElementById(id).classList.remove('hidden');
+}
+
+function yes() {
+    next('success');
+
+    for(let i=0; i<60; i++) {
+        createHeart();
+    }
+}
+
+function no() {
+    next('retry');
+}
+
+function createHeart() {
+    const item = document.createElement('div');
+    item.className = 'floating';
+
+    const symbols = ['🤍','♡','🌷','✨','💍'];
+    item.innerHTML = symbols[
+        Math.floor(Math.random()*symbols.length)
+    ];
+
+    item.style.left = Math.random()*100+'vw';
+    item.style.fontSize = (15+Math.random()*25)+'px';
+    item.style.animationDuration = (4+Math.random()*5)+'s';
+
+    document.body.appendChild(item);
+
+    setTimeout(() => item.remove(), 9000);
+}
+
+setInterval(createHeart, 1100);
+
+</script>
+
+</body>
+</html>
